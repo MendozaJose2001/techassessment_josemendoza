@@ -1,0 +1,47 @@
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.whl
+*.egg-info/
+.installed.cfg
+.egg
+save_openapi.py
+docs/dummy
+
+# --- VENV ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- SECRETS ---
+.env
+.env.*
+# Excepciones
+!.env.example
+
+# --- EDITORS ---
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- Testing ---
+.pytest_cache/
+.coverage
+htmlcov/

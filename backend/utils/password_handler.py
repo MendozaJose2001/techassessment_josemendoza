@@ -4,6 +4,7 @@ from pwdlib import PasswordHash
 class Security:
 
     _ph: PasswordHash = PasswordHash.recommended()
+    _DUMMY_HASH: str = _ph.hash("dummy_password_for_timing_attack_mitigation")
 
     @classmethod
     def hash_password(cls, plain: str) -> str:
@@ -29,3 +30,13 @@ class Security:
             True if the password matches the hash, False otherwise.
         """
         return cls._ph.verify(plain, hashed)
+    
+    @classmethod
+    def dummy_hash(cls) -> str:
+        """Return the pre-computed dummy hash for timing attack mitigation.
+
+        Returns:
+            A valid Argon2 hash string computed at class definition time.
+
+        """
+        return cls._DUMMY_HASH

@@ -2,7 +2,7 @@ from typing import Annotated, AsyncGenerator
 from fastapi import APIRouter, Depends, status
 
 from config.session import get_session
-from models.schemas import RegisterRequest, TokenResponse
+from models.schemas import RegisterRequest, TokenResponse, LoginRequest
 from services.auth_service import AuthService
 
 router = APIRouter(prefix="/auth", tags=["auth"])
@@ -32,3 +32,18 @@ async def register(
     service: AuthServiceDep,
 ) -> TokenResponse:
     return await service.register(data)
+
+@router.post(
+    "/login",
+    response_model=TokenResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Authenticate user and issue access token",
+    responses={
+        401: {"description": "Invalid credentials."},
+    },
+)
+async def login(
+    data: LoginRequest,
+    service: AuthServiceDep,
+) -> TokenResponse:
+    return await service.login(data)

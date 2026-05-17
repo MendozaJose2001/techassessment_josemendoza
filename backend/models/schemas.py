@@ -57,3 +57,10 @@ class RecordsResponse(SQLModel):
     records: list[CreateRecordResponse]
     page: int
     total_pages: int
+    
+# ── Health schemas ─────────────────────────────────────────────────────────
+
+class HealthResponse(SQLModel):
+    status: str
+    database: str
+    classifier: str

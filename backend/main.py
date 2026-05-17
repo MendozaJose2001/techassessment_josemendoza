@@ -5,6 +5,7 @@ from ml.pipeline_manager import IrisClassifier
 
 from routes.auth_routes import router as auth_router
 from routes.user_routes import router as user_router
+from routes.health_routes import router as health_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
@@ -19,3 +20,4 @@ app = FastAPI(lifespan=lifespan)
 
 app.include_router(auth_router)
 app.include_router(user_router)
+app.include_router(health_router)

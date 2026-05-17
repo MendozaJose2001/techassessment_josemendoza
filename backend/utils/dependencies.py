@@ -7,6 +7,7 @@ from config.session import get_session
 from ml.pipeline_manager import IrisClassifier
 from services.auth_service import AuthService
 from services.user_service import UserService
+from services.health_service import HealthService
 from utils.jwt_handler import JWTHandler
 
 # ── ML Model ───────────────────────────────────────────────────────────────
@@ -63,3 +64,13 @@ async def get_current_user(
         )
 
 CurrentUserDep = Annotated[str, Depends(get_current_user)]
+
+# ── Health ─────────────────────────────────────────────────────────
+
+async def get_health_service(
+    classifier: ClassifierDep,
+) -> AsyncGenerator[HealthService, None]:
+    async with get_session() as session:
+        yield HealthService(session, classifier)
+
+HealthServiceDep = Annotated[HealthService, Depends(get_health_service)]

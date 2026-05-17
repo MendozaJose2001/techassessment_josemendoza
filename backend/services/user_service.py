@@ -1,5 +1,6 @@
 import numpy as np
 from math import ceil
+from uuid import UUID
 from typing import Optional
 from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -118,3 +119,50 @@ class UserService:
             total_pages=total_pages,
         )
         
+    async def update_record(
+        self,
+        data: CreateRecord,
+        user_name: str,
+        public_id: UUID,
+        classifier: IrisClassifier,
+    ) -> CreateRecordResponse:
+
+        try:
+            X = np.array([[
+                data.sepal_length,
+                data.sepal_width,
+                data.petal_length,
+                data.petal_width,
+            ]])
+            iris_type: str = classifier.predict(X)[0]
+
+        except RuntimeError as e:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail=f"Classification error: {e}",
+            )
+
+        flower = await self._repo.update_flower(
+            user_name=user_name,
+            public_id=public_id,
+            sepal_length=data.sepal_length,
+            sepal_width=data.sepal_width,
+            petal_length=data.petal_length,
+            petal_width=data.petal_width,
+            iris_type=iris_type,
+        )
+
+        if flower is None:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Record not found.",
+            )
+
+        return CreateRecordResponse(
+            public_id=flower.public_id,
+            sepal_length=flower.sepal_length,
+            sepal_width=flower.sepal_width,
+            petal_length=flower.petal_length,
+            petal_width=flower.petal_width,
+            iris_type=flower.iris_type,
+        )

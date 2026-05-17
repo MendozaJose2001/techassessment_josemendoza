@@ -1,4 +1,5 @@
 from fastapi import APIRouter, status
+from uuid import UUID
 from typing import Optional
 from models.schemas import CreateRecordResponse, CreateRecord, RecordsResponse
 from utils.dependencies import UserServiceDep, CurrentUserDep, ClassifierDep
@@ -43,3 +44,24 @@ async def get_flowers(
     iris_type: Optional[str] = None,
 ) -> RecordsResponse:
     return await service.get_records(current_user, page, iris_type)
+
+@router.put(
+    "/record/{public_id}",
+    response_model=CreateRecordResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Update and reclassify an existing iris flower record",
+    responses={
+        401: {"description": "Invalid or expired token."},
+        404: {"description": "Record not found."},
+        422: {"description": "Flower characteristics out of valid range."},
+        500: {"description": "Classification or database error."},
+    },
+)
+async def update_flower(
+    public_id: UUID,
+    data: CreateRecord,
+    service: UserServiceDep,
+    current_user: CurrentUserDep,
+    classifier: ClassifierDep,
+) -> CreateRecordResponse:
+    return await service.update_record(data, current_user, public_id, classifier)

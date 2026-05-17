@@ -1,5 +1,5 @@
 from typing import Optional, cast
-from math import ceil
+from uuid import UUID
 from sqlalchemy.ext.asyncio import AsyncSession
 from sqlmodel import select, func
 from models.tables import Users, Flowers
@@ -78,3 +78,40 @@ class UserRepository:
         records = list(records_result.scalars().all())
 
         return records, total
+    
+    async def update_flower(
+        self,
+        user_name: str,
+        public_id: UUID,
+        sepal_length: float,
+        sepal_width: float,
+        petal_length: float,
+        petal_width: float,
+        iris_type: str,
+    ) -> Optional[Flowers]:
+
+        user = await self.get_user(user_name)
+
+        if not user:
+            return None
+
+        result = await self._session.execute(
+            select(Flowers)
+            .join(Users)
+            .where(Flowers.public_id == public_id)
+            .where(Users.id == user.id)
+        )
+        flower = result.scalars().first()
+
+        if not flower:
+            return None
+
+        flower.sepal_length = sepal_length
+        flower.sepal_width = sepal_width
+        flower.petal_length = petal_length
+        flower.petal_width = petal_width
+        flower.iris_type = iris_type
+
+        self._session.add(flower)
+        await self._session.flush()
+        return flower

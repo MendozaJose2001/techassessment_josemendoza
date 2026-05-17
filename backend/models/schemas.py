@@ -1,7 +1,9 @@
 from pydantic import field_validator
+from typing import Optional
 from sqlmodel import SQLModel
 from uuid import UUID
 from utils.validator import Validator
+
 
 # ── Auth schemas ───────────────────────────────────────────────────────────
 
@@ -49,3 +51,9 @@ class CreateRecordResponse(SQLModel):
     petal_length: float
     petal_width: float
     iris_type: str
+    
+class RecordsResponse(SQLModel):
+    filter_applied: Optional[str] = None
+    records: list[CreateRecordResponse]
+    page: int
+    total_pages: int

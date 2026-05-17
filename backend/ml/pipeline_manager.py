@@ -103,3 +103,7 @@ class IrisClassifier():
             
         except Exception as e:
             raise RuntimeError(f"[LOADING ERROR]: {e}")
+        
+    @classmethod
+    def get_types(cls):
+        return list(FLOWERS.values()) + ["unknown"]

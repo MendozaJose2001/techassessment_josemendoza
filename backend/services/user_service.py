@@ -1,11 +1,14 @@
 import numpy as np
+from math import ceil
+from typing import Optional
 from fastapi import HTTPException, status
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from ml.pipeline_manager import IrisClassifier
-from models.schemas import CreateRecord, CreateRecordResponse
+from models.schemas import CreateRecord, CreateRecordResponse, RecordsResponse
 from repositories.user_repository import UserRepository
 
+_PAGE_SIZE: int = 4
 
 class UserService:
 
@@ -65,3 +68,53 @@ class UserService:
             petal_width=flower.petal_width,
             iris_type=flower.iris_type,
         )
+        
+    async def get_records(
+        self,
+        user_name: str,
+        page: int,
+        iris_type: Optional[str] = None,
+    ) -> RecordsResponse:
+
+        if iris_type is not None:
+            valid_types = IrisClassifier.get_types()
+            if iris_type not in valid_types:
+                raise HTTPException(
+                    status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
+                    detail=f"Invalid iris_type. Valid values are: {valid_types}",
+                )
+
+        result = await self._repo.get_records(
+            user_name=user_name,
+            page=page,
+            page_size=_PAGE_SIZE,
+            iris_type=iris_type,
+        )
+        
+        if result is None:
+            raise HTTPException(
+                status_code=status.HTTP_401_UNAUTHORIZED,
+                detail="User not found.",
+            )
+        
+        records, total = result
+
+        total_pages = ceil(total / _PAGE_SIZE) if total > 0 else 0
+
+        return RecordsResponse(
+            filter_applied=iris_type,
+            records=[
+                CreateRecordResponse(
+                    public_id=f.public_id,
+                    sepal_length=f.sepal_length,
+                    sepal_width=f.sepal_width,
+                    petal_length=f.petal_length,
+                    petal_width=f.petal_width,
+                    iris_type=f.iris_type,
+                )
+                for f in records
+            ],
+            page=page,
+            total_pages=total_pages,
+        )
+        

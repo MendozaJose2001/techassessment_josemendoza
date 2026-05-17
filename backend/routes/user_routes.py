@@ -1,13 +1,13 @@
 from fastapi import APIRouter, status
-
-from models.schemas import CreateRecordResponse, CreateRecord
+from typing import Optional
+from models.schemas import CreateRecordResponse, CreateRecord, RecordsResponse
 from utils.dependencies import UserServiceDep, CurrentUserDep, ClassifierDep
 
 router = APIRouter(prefix="/user", tags=["user"])
 
 
 @router.post(
-    "/flower",
+    "/record",
     response_model=CreateRecordResponse,
     status_code=status.HTTP_201_CREATED,
     summary="Classify and register an iris flower",
@@ -24,3 +24,22 @@ async def create_flower(
     classifier: ClassifierDep,
 ) -> CreateRecordResponse:
     return await service.create_record(data, current_user, classifier)
+
+@router.get(
+    "/record",
+    response_model=RecordsResponse,
+    status_code=status.HTTP_200_OK,
+    summary="Get paginated flower records for the authenticated user",
+    responses={
+        401: {"description": "Invalid or expired token."},
+        422: {"description": "Invalid iris_type filter."},
+        500: {"description": "Database error."},
+    },
+)
+async def get_flowers(
+    service: UserServiceDep,
+    current_user: CurrentUserDep,
+    page: int = 1,
+    iris_type: Optional[str] = None,
+) -> RecordsResponse:
+    return await service.get_records(current_user, page, iris_type)

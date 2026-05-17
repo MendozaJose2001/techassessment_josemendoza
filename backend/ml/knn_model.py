@@ -30,7 +30,7 @@ class KnnIris (BaseEstimator, ClassifierMixin):
             
         return self
     
-    def predict(self, X: np.ndarray, flowers: dict | None = None) -> np.ndarray:
+    def predict(self, X: np.ndarray) -> np.ndarray:
         
         if not self.is_fitted or self.model is None:
             raise RuntimeError("[PREDICTION ERROR]: untrained KnnIris")

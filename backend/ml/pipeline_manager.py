@@ -1,6 +1,7 @@
 import numpy as np
 import joblib
 
+from pathlib import Path
 from sklearn import datasets
 from sklearn.preprocessing import MinMaxScaler
 from sklearn.pipeline import Pipeline
@@ -13,7 +14,7 @@ NEIGHBORS: int = 5
 
 METRIC: str = "euclidean"
 
-PIPE_NAME: str = "iris_classifier.pkl"
+PIPE_NAME: Path = Path(__file__).parent / "iris_classifier.pkl"
 
 FLOWERS: dict = {
     0: "setosa",

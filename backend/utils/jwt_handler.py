@@ -1,18 +1,14 @@
-import os
 import jwt
 
 from datetime import datetime, timedelta, timezone
-from dotenv import load_dotenv
-
-
-load_dotenv()
+from config.settings import settings
 
 
 class JWTHandler:
 
-    _SECRET_KEY: str = os.environ["JWT_SECRET_KEY"]
-    _ALGORITHM: str = os.environ["JWT_ALGORITHM"]
-    _ACCESS_TOKEN_EXPIRE_MINUTES: int = int(os.environ["JWT_EXPIRE_MINUTES"])
+    _SECRET_KEY: str = settings.JWT_SECRET_KEY
+    _ALGORITHM: str = settings.JWT_ALGORITHM
+    _ACCESS_TOKEN_EXPIRE_MINUTES: int = settings.JWT_EXPIRE_MINUTES
 
     @classmethod
     def create_access_token(cls, user_name: str) -> str:

@@ -1,17 +1,14 @@
-import os
-from dotenv import load_dotenv
 from contextlib import asynccontextmanager
 from typing import AsyncIterator
 
 from sqlalchemy.ext.asyncio import create_async_engine, AsyncSession
 
+from config.settings import settings
 
-load_dotenv()
-
-url = os.environ["DB_URL_SERVICE"]
+_DB_URL = settings.DB_URL_SERVICE
 
 engine = create_async_engine(
-        url,
+        _DB_URL,
         pool_size=5,
         max_overflow=5,
         pool_timeout=30,

@@ -2,7 +2,6 @@ from sqlmodel import SQLModel, Field, Relationship
 from uuid import UUID, uuid4
 from typing import Optional
 
-
 class Users(SQLModel, table=True):
     
     __tablename__: str = "users" # type: ignore

@@ -1,10 +1,16 @@
 from contextlib import asynccontextmanager
 from fastapi import FastAPI
 from config.init_db import setup_database
+from ml.pipeline_manager import IrisClassifier
+
 from routes.auth_routes import router as auth_router
+from routes.user_routes import router as user_router
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    classifier = IrisClassifier()
+    classifier.load()
+    app.state.classifier = classifier
     await setup_database()
     yield
 
@@ -12,3 +18,4 @@ async def lifespan(app: FastAPI):
 app = FastAPI(lifespan=lifespan)
 
 app.include_router(auth_router)
+app.include_router(user_router)

@@ -1,8 +1,9 @@
 from pydantic import field_validator
 from sqlmodel import SQLModel
-
+from uuid import UUID
 from utils.validator import Validator
 
+# ── Auth schemas ───────────────────────────────────────────────────────────
 
 class RegisterRequest(SQLModel):
     user_name: str
@@ -26,3 +27,25 @@ class TokenResponse(SQLModel):
 class LoginRequest(SQLModel):
     user_name: str
     password: str
+    
+# ── User schemas ─────────────────────────────────────────────────────────
+
+class CreateRecord(SQLModel):
+    sepal_length: float
+    sepal_width: float
+    petal_length: float
+    petal_width: float
+
+    @field_validator("sepal_length", "sepal_width", "petal_length", "petal_width")
+    @classmethod
+    def validate_characteristic(cls, value: float) -> float:
+        return Validator.validate_characteristic(value)
+
+
+class CreateRecordResponse(SQLModel):
+    public_id: UUID
+    sepal_length: float
+    sepal_width: float
+    petal_length: float
+    petal_width: float
+    iris_type: str

@@ -10,7 +10,13 @@ class Validator:
     # NIST 800-63B Rev.4 
     _PASSWORD_MIN_LENGTH: int = 15
     _PASSWORD_MAX_LENGTH: int = 64
-
+    
+    # from iris database values' range
+    _IRIS_CHARACTERISTIC_MIN: float = 0.0
+    _IRIS_CHARACTERISTIC_MAX: float = 10.0
+    
+    # ── Auth validators ───────────────────────────────────────────────────────────
+    
     @classmethod
     def validate_user_name(cls, value: str) -> str:
 
@@ -36,6 +42,23 @@ class Validator:
             raise ValueError(
                 "[ERROR]"
                 f"Password must not exceed {cls._PASSWORD_MAX_LENGTH} characters."
+            )
+        return value
+    
+    # ── User validators ─────────────────────────────────────────────────────────
+    
+    @classmethod
+    def validate_characteristic(cls, value: float) -> float:
+
+        if value <= cls._IRIS_CHARACTERISTIC_MIN:
+            raise ValueError(
+                "[ERROR]"
+                f"flower characteristic must be more {cls._IRIS_CHARACTERISTIC_MIN} cm."
+            )
+        if value > cls._IRIS_CHARACTERISTIC_MAX:
+            raise ValueError(
+                "[ERROR]"
+                f"flower characteristic must not exceed {cls._IRIS_CHARACTERISTIC_MAX} cm."
             )
         return value
 

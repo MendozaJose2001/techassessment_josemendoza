@@ -7,6 +7,7 @@ from utils.validator import Validator
 
 # ── Auth schemas ───────────────────────────────────────────────────────────
 
+
 class RegisterRequest(SQLModel):
     user_name: str
     password: str
@@ -25,12 +26,15 @@ class RegisterRequest(SQLModel):
 class TokenResponse(SQLModel):
     access_token: str
     token_type: str = "bearer"
-    
+
+
 class LoginRequest(SQLModel):
     user_name: str
     password: str
-    
+
+
 # ── User schemas ─────────────────────────────────────────────────────────
+
 
 class CreateRecord(SQLModel):
     sepal_length: float
@@ -51,14 +55,17 @@ class CreateRecordResponse(SQLModel):
     petal_length: float
     petal_width: float
     iris_type: str
-    
+
+
 class RecordsResponse(SQLModel):
     filter_applied: Optional[str] = None
     records: list[CreateRecordResponse]
     page: int
     total_pages: int
-    
+
+
 # ── Health schemas ─────────────────────────────────────────────────────────
+
 
 class HealthResponse(SQLModel):
     status: str

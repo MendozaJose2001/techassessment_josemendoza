@@ -15,16 +15,17 @@ router = APIRouter(prefix="/user", tags=["user"])
     responses={
         401: {"description": "Invalid or expired token."},
         422: {"description": "Flower characteristics out of valid range."},
-        500: {"description": "Classification or database error."}
-    }
+        500: {"description": "Classification or database error."},
+    },
 )
 async def create_flower(
     data: CreateRecord,
     service: UserServiceDep,
     current_user: CurrentUserDep,
-    classifier: ClassifierDep
+    classifier: ClassifierDep,
 ) -> CreateRecordResponse:
     return await service.create_record(data, current_user, classifier)
+
 
 @router.get(
     "/record",
@@ -34,16 +35,17 @@ async def create_flower(
     responses={
         401: {"description": "Invalid or expired token."},
         422: {"description": "Invalid iris_type filter."},
-        500: {"description": "Database error."}
-    }
+        500: {"description": "Database error."},
+    },
 )
 async def get_flowers(
     service: UserServiceDep,
     current_user: CurrentUserDep,
     page: int = 1,
-    iris_type: Optional[str] = None
+    iris_type: Optional[str] = None,
 ) -> RecordsResponse:
     return await service.get_records(current_user, page, iris_type)
+
 
 @router.put(
     "/record/{public_id}",
@@ -54,17 +56,18 @@ async def get_flowers(
         401: {"description": "Invalid or expired token."},
         404: {"description": "Record not found."},
         422: {"description": "Flower characteristics out of valid range."},
-        500: {"description": "Classification or database error."}
-    }
+        500: {"description": "Classification or database error."},
+    },
 )
 async def update_flower(
     public_id: UUID,
     data: CreateRecord,
     service: UserServiceDep,
     current_user: CurrentUserDep,
-    classifier: ClassifierDep
+    classifier: ClassifierDep,
 ) -> CreateRecordResponse:
     return await service.update_record(data, current_user, public_id, classifier)
+
 
 @router.delete(
     "/record/{public_id}",
@@ -73,12 +76,10 @@ async def update_flower(
     responses={
         401: {"description": "Invalid or expired token."},
         404: {"description": "Record not found."},
-        500: {"description": "Database error."}
-    }
+        500: {"description": "Database error."},
+    },
 )
 async def delete_flower(
-    public_id: UUID,
-    service: UserServiceDep,
-    current_user: CurrentUserDep
+    public_id: UUID, service: UserServiceDep, current_user: CurrentUserDep
 ) -> None:
     await service.delete_record(current_user, public_id)

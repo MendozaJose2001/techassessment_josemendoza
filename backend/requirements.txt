@@ -23,3 +23,6 @@ httpx>=0.28.1            # async HTTP client for ASGI transport in tests
 # ── Configuration ──────────────────────────────────────────────────────────
 python-dotenv>=1.2.2     # .env file loading for local development and testing
 pydantic-settings>=2.2.1 # env variable management.
+
+# ── Linting & Formatting ───────────────────────────────────────────────────
+ruff>=0.15.13            # linter and formatter

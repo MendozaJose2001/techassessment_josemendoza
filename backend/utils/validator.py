@@ -1,23 +1,21 @@
 import re
 from ml.pipeline_manager import IrisClassifier
 
+
 class Validator:
-
     # ISO/IEC 24703:2004
-    _USER_NAME_REGEX = re.compile(
-        r'[a-zA-Z0-9][a-zA-Z0-9._-]{1,62}[a-zA-Z0-9]'
-    )
+    _USER_NAME_REGEX = re.compile(r"[a-zA-Z0-9][a-zA-Z0-9._-]{1,62}[a-zA-Z0-9]")
 
-    # NIST 800-63B Rev.4 
+    # NIST 800-63B Rev.4
     _PASSWORD_MIN_LENGTH: int = 15
     _PASSWORD_MAX_LENGTH: int = 64
-    
+
     # from iris database values' range
     _IRIS_CHARACTERISTIC_MIN: float = 0.0
     _IRIS_CHARACTERISTIC_MAX: float = 10.0
-    
+
     # ── Auth validators ───────────────────────────────────────────────────────────
-    
+
     @classmethod
     def validate_user_name(cls, value: str) -> str:
 
@@ -45,9 +43,9 @@ class Validator:
                 f"Password must not exceed {cls._PASSWORD_MAX_LENGTH} characters."
             )
         return value
-    
+
     # ── User validators ─────────────────────────────────────────────────────────
-    
+
     @classmethod
     def validate_characteristic(cls, value: float) -> float:
 
@@ -62,14 +60,10 @@ class Validator:
                 f"flower characteristic must not exceed {cls._IRIS_CHARACTERISTIC_MAX} cm."
             )
         return value
-    
+
     @classmethod
     def validate_iris_type(cls, value: str) -> str:
         valid_types = IrisClassifier.get_types()
         if value not in valid_types:
-            raise ValueError(
-                f"[ERROR] iris_type must be one of: {valid_types}"
-            )
+            raise ValueError(f"[ERROR] iris_type must be one of: {valid_types}")
         return value
-
-     

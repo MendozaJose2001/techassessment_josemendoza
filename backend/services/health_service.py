@@ -6,7 +6,6 @@ from models.schemas import HealthResponse
 
 
 class HealthService:
-
     def __init__(self, session: AsyncSession, classifier: IrisClassifier) -> None:
         self._session = session
         self._classifier = classifier
@@ -21,11 +20,10 @@ class HealthService:
 
         classifier_status = "ok" if self._classifier.is_trained else "degraded"
 
-        overall = "ok" if db_status == "ok" and classifier_status == "ok" else "degraded"
+        overall = (
+            "ok" if db_status == "ok" and classifier_status == "ok" else "degraded"
+        )
 
         return HealthResponse(
-            status=overall,
-            database=db_status,
-            classifier=classifier_status
+            status=overall, database=db_status, classifier=classifier_status
         )
-    

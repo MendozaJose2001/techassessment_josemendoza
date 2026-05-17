@@ -9,9 +9,11 @@ from services.user_service import UserService
 
 # ── Repositories ───────────────────────────────────────────────────────────
 
+
 @pytest.fixture
 def mock_auth_repo():
     return AsyncMock(spec=AuthRepository)
+
 
 @pytest.fixture
 def mock_user_repo():
@@ -19,6 +21,7 @@ def mock_user_repo():
 
 
 # ── Classifier ─────────────────────────────────────────────────────────────
+
 
 @pytest.fixture
 def mock_classifier():
@@ -29,11 +32,13 @@ def mock_classifier():
 
 # ── Services ───────────────────────────────────────────────────────────────
 
+
 @pytest.fixture
 def auth_service(mock_auth_repo):
     service = AuthService.__new__(AuthService)
     service._repo = mock_auth_repo
     return service
+
 
 @pytest.fixture
 def user_service(mock_user_repo):

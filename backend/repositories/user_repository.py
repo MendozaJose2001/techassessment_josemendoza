@@ -6,7 +6,6 @@ from models.tables import Users, Flowers
 
 
 class UserRepository:
-
     def __init__(self, session: AsyncSession) -> None:
         self._session = session
 
@@ -24,7 +23,7 @@ class UserRepository:
         sepal_width: float,
         petal_length: float,
         petal_width: float,
-        iris_type: str
+        iris_type: str,
     ) -> Optional[Flowers]:
 
         user = await self.get_user(user_name)
@@ -33,23 +32,19 @@ class UserRepository:
             return None
 
         flower = Flowers(
-            user_id= cast(int, user.id),
+            user_id=cast(int, user.id),
             sepal_length=sepal_length,
             sepal_width=sepal_width,
             petal_length=petal_length,
             petal_width=petal_width,
-            iris_type=iris_type
+            iris_type=iris_type,
         )
         self._session.add(flower)
         await self._session.flush()
         return flower
 
     async def get_records(
-        self,
-        user_name: str,
-        page: int,
-        page_size: int,
-        iris_type: Optional[str] = None
+        self, user_name: str, page: int, page_size: int, iris_type: Optional[str] = None
     ) -> Optional[tuple[list[Flowers], int]]:
 
         user = await self.get_user(user_name)
@@ -57,11 +52,7 @@ class UserRepository:
         if not user:
             return None
 
-        base_query = (
-            select(Flowers)
-            .join(Users)
-            .where(Users.id == user.id)
-        )
+        base_query = select(Flowers).join(Users).where(Users.id == user.id)
 
         if iris_type is not None:
             base_query = base_query.where(Flowers.iris_type == iris_type)
@@ -78,7 +69,7 @@ class UserRepository:
         records = list(records_result.scalars().all())
 
         return records, total
-    
+
     async def update_record(
         self,
         user_name: str,
@@ -87,7 +78,7 @@ class UserRepository:
         sepal_width: float,
         petal_length: float,
         petal_width: float,
-        iris_type: str
+        iris_type: str,
     ) -> Optional[Flowers]:
 
         user = await self.get_user(user_name)
@@ -115,12 +106,8 @@ class UserRepository:
         self._session.add(flower)
         await self._session.flush()
         return flower
-    
-    async def delete_record(
-        self,
-        user_name: str,
-        public_id: UUID
-    ) -> bool:
+
+    async def delete_record(self, user_name: str, public_id: UUID) -> bool:
 
         user = await self.get_user(user_name)
 

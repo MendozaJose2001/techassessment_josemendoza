@@ -65,3 +65,20 @@ async def update_flower(
     classifier: ClassifierDep,
 ) -> CreateRecordResponse:
     return await service.update_record(data, current_user, public_id, classifier)
+
+@router.delete(
+    "/record/{public_id}",
+    status_code=status.HTTP_204_NO_CONTENT,
+    summary="Delete an existing iris flower record",
+    responses={
+        401: {"description": "Invalid or expired token."},
+        404: {"description": "Record not found."},
+        500: {"description": "Database error."},
+    },
+)
+async def delete_flower(
+    public_id: UUID,
+    service: UserServiceDep,
+    current_user: CurrentUserDep,
+) -> None:
+    await service.delete_record(current_user, public_id)

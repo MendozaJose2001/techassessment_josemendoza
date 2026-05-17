@@ -142,7 +142,7 @@ class UserService:
                 detail=f"Classification error: {e}",
             )
 
-        flower = await self._repo.update_flower(
+        flower = await self._repo.update_record(
             user_name=user_name,
             public_id=public_id,
             sepal_length=data.sepal_length,
@@ -166,3 +166,20 @@ class UserService:
             petal_width=flower.petal_width,
             iris_type=flower.iris_type,
         )
+    
+    async def delete_record(
+        self,
+        user_name: str,
+        public_id: UUID,
+    ) -> None:
+
+        deleted = await self._repo.delete_record(
+            user_name=user_name,
+            public_id=public_id,
+        )
+
+        if not deleted:
+            raise HTTPException(
+                status_code=status.HTTP_404_NOT_FOUND,
+                detail="Record not found.",
+            )

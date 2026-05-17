@@ -79,7 +79,7 @@ class UserRepository:
 
         return records, total
     
-    async def update_flower(
+    async def update_record(
         self,
         user_name: str,
         public_id: UUID,
@@ -115,3 +115,29 @@ class UserRepository:
         self._session.add(flower)
         await self._session.flush()
         return flower
+    
+    async def delete_record(
+        self,
+        user_name: str,
+        public_id: UUID,
+    ) -> bool:
+
+        user = await self.get_user(user_name)
+
+        if not user:
+            return False
+
+        result = await self._session.execute(
+            select(Flowers)
+            .join(Users)
+            .where(Flowers.public_id == public_id)
+            .where(Users.id == user.id)
+        )
+        flower = result.scalars().first()
+
+        if not flower:
+            return False
+
+        await self._session.delete(flower)
+        await self._session.flush()
+        return True

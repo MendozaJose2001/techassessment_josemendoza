@@ -1,4 +1,5 @@
 import re
+from ml.pipeline_manager import IrisClassifier
 
 class Validator:
 
@@ -59,6 +60,15 @@ class Validator:
             raise ValueError(
                 "[ERROR]"
                 f"flower characteristic must not exceed {cls._IRIS_CHARACTERISTIC_MAX} cm."
+            )
+        return value
+    
+    @classmethod
+    def validate_iris_type(cls, value: str) -> str:
+        valid_types = IrisClassifier.get_types()
+        if value not in valid_types:
+            raise ValueError(
+                f"[ERROR] iris_type must be one of: {valid_types}"
             )
         return value
 

@@ -24,7 +24,7 @@ class UserRepository:
         sepal_width: float,
         petal_length: float,
         petal_width: float,
-        iris_type: str,
+        iris_type: str
     ) -> Optional[Flowers]:
 
         user = await self.get_user(user_name)
@@ -38,7 +38,7 @@ class UserRepository:
             sepal_width=sepal_width,
             petal_length=petal_length,
             petal_width=petal_width,
-            iris_type=iris_type,
+            iris_type=iris_type
         )
         self._session.add(flower)
         await self._session.flush()
@@ -49,7 +49,7 @@ class UserRepository:
         user_name: str,
         page: int,
         page_size: int,
-        iris_type: Optional[str] = None,
+        iris_type: Optional[str] = None
     ) -> Optional[tuple[list[Flowers], int]]:
 
         user = await self.get_user(user_name)
@@ -87,7 +87,7 @@ class UserRepository:
         sepal_width: float,
         petal_length: float,
         petal_width: float,
-        iris_type: str,
+        iris_type: str
     ) -> Optional[Flowers]:
 
         user = await self.get_user(user_name)
@@ -119,7 +119,7 @@ class UserRepository:
     async def delete_record(
         self,
         user_name: str,
-        public_id: UUID,
+        public_id: UUID
     ) -> bool:
 
         user = await self.get_user(user_name)

@@ -8,6 +8,7 @@ from sqlalchemy.ext.asyncio import AsyncSession
 from ml.pipeline_manager import IrisClassifier
 from models.schemas import CreateRecord, CreateRecordResponse, RecordsResponse
 from repositories.user_repository import UserRepository
+from utils.validator import Validator
 
 _PAGE_SIZE: int = 4
 
@@ -20,7 +21,7 @@ class UserService:
         self,
         data: CreateRecord,
         user_name: str,
-        classifier: IrisClassifier,
+        classifier: IrisClassifier
     ) -> CreateRecordResponse:
 
         # P3 — Clasificar flor
@@ -29,14 +30,14 @@ class UserService:
                 data.sepal_length,
                 data.sepal_width,
                 data.petal_length,
-                data.petal_width,
+                data.petal_width
             ]])
             iris_type: str = classifier.predict(X)[0]
 
         except RuntimeError as e:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Classification error: {e}",
+                detail=f"Classification error: {e}"
             )
 
         # P4 — Crear registro
@@ -46,19 +47,19 @@ class UserService:
             sepal_width=data.sepal_width,
             petal_length=data.petal_length,
             petal_width=data.petal_width,
-            iris_type=iris_type,
+            iris_type=iris_type
         )
 
         if flower is None:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="User not found.",
+                detail="User not found."
             )
 
         if flower.public_id is None:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail="Flower record creation failed unexpectedly.",
+                detail="Flower record creation failed unexpectedly."
             )
 
         return CreateRecordResponse(
@@ -67,35 +68,37 @@ class UserService:
             sepal_width=flower.sepal_width,
             petal_length=flower.petal_length,
             petal_width=flower.petal_width,
-            iris_type=flower.iris_type,
+            iris_type=flower.iris_type
         )
         
     async def get_records(
         self,
         user_name: str,
         page: int,
-        iris_type: Optional[str] = None,
+        iris_type: Optional[str] = None
     ) -> RecordsResponse:
 
         if iris_type is not None:
-            valid_types = IrisClassifier.get_types()
-            if iris_type not in valid_types:
+            
+            try:
+                Validator.validate_iris_type(iris_type)
+            except ValueError as e:
                 raise HTTPException(
                     status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
-                    detail=f"Invalid iris_type. Valid values are: {valid_types}",
+                    detail=str(e)
                 )
 
         result = await self._repo.get_records(
             user_name=user_name,
             page=page,
             page_size=_PAGE_SIZE,
-            iris_type=iris_type,
+            iris_type=iris_type
         )
         
         if result is None:
             raise HTTPException(
                 status_code=status.HTTP_401_UNAUTHORIZED,
-                detail="User not found.",
+                detail="User not found."
             )
         
         records, total = result
@@ -111,12 +114,12 @@ class UserService:
                     sepal_width=f.sepal_width,
                     petal_length=f.petal_length,
                     petal_width=f.petal_width,
-                    iris_type=f.iris_type,
+                    iris_type=f.iris_type
                 )
                 for f in records
             ],
             page=page,
-            total_pages=total_pages,
+            total_pages=total_pages
         )
         
     async def update_record(
@@ -124,7 +127,7 @@ class UserService:
         data: CreateRecord,
         user_name: str,
         public_id: UUID,
-        classifier: IrisClassifier,
+        classifier: IrisClassifier
     ) -> CreateRecordResponse:
 
         try:
@@ -132,14 +135,14 @@ class UserService:
                 data.sepal_length,
                 data.sepal_width,
                 data.petal_length,
-                data.petal_width,
+                data.petal_width
             ]])
             iris_type: str = classifier.predict(X)[0]
 
         except RuntimeError as e:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-                detail=f"Classification error: {e}",
+                detail=f"Classification error: {e}"
             )
 
         flower = await self._repo.update_record(
@@ -149,13 +152,13 @@ class UserService:
             sepal_width=data.sepal_width,
             petal_length=data.petal_length,
             petal_width=data.petal_width,
-            iris_type=iris_type,
+            iris_type=iris_type
         )
 
         if flower is None:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="Record not found.",
+                detail="Record not found."
             )
 
         return CreateRecordResponse(
@@ -164,22 +167,22 @@ class UserService:
             sepal_width=flower.sepal_width,
             petal_length=flower.petal_length,
             petal_width=flower.petal_width,
-            iris_type=flower.iris_type,
+            iris_type=flower.iris_type
         )
     
     async def delete_record(
         self,
         user_name: str,
-        public_id: UUID,
+        public_id: UUID
     ) -> None:
 
         deleted = await self._repo.delete_record(
             user_name=user_name,
-            public_id=public_id,
+            public_id=public_id
         )
 
         if not deleted:
             raise HTTPException(
                 status_code=status.HTTP_404_NOT_FOUND,
-                detail="Record not found.",
+                detail="Record not found."
             )

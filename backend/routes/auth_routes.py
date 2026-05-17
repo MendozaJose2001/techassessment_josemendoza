@@ -1,4 +1,3 @@
-from typing import Annotated, AsyncGenerator
 from fastapi import APIRouter, status
 
 from models.schemas import RegisterRequest, TokenResponse, LoginRequest
@@ -14,8 +13,8 @@ router = APIRouter(prefix="/auth", tags=["auth"])
     responses={
         409: {"description": "user_name already registered."},
         422: {"description": "Validation error — invalid user_name or password format."},
-        500: {"description": "Unexpected error during user creation."},
-    },
+        500: {"description": "Unexpected error during user creation."}
+    }
 )
 async def register(
     data: RegisterRequest,
@@ -29,8 +28,8 @@ async def register(
     status_code=status.HTTP_200_OK,
     summary="Authenticate user and issue access token",
     responses={
-        401: {"description": "Invalid credentials."},
-    },
+        401: {"description": "Invalid credentials."}
+    }
 )
 async def login(
     data: LoginRequest,

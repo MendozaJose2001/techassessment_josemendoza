@@ -19,8 +19,8 @@ async function requestJson<T>(path: string, init: RequestInit = {}): Promise<T> 
             headers: {
                 "Content-Type": "application/json",
                 ...(token ? { Authorization: `Bearer ${token}` } : {}),
-                ...(init.headers as Record<string, string> ?? {}),
-            },
+                ...(init.headers as Record<string, string> ?? {})
+            }
         });
     } catch (e) {
         if (e instanceof TypeError) throw new ApiError("network_error", 0);
@@ -54,5 +54,5 @@ export const api = {
         requestJson<T>(path, { method: "POST", body: JSON.stringify(body) }),
     put: <T,>(path: string, body?: unknown) =>
         requestJson<T>(path, { method: "PUT", body: JSON.stringify(body) }),
-    delete: <T,>(path: string) => requestJson<T>(path, { method: "DELETE" }),
+    delete: <T,>(path: string) => requestJson<T>(path, { method: "DELETE" })
 };

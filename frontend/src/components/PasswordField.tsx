@@ -26,7 +26,7 @@ export function PasswordField({
   required = false,
   minLength,
   maxLength,
-  labelExtra,
+  labelExtra
 }: Props) {
   const uid = useId();
   const id = idProp ?? `pwd-${uid}`;

@@ -26,7 +26,7 @@ async function requestJson<T>(path: string, init: RequestInit = {}): Promise<T> 
             mode: "cors",
             headers: {
                 "Content-Type": "application/json",
-                ...(init.headers as Record<string, string> ?? {}),
+                ...(init.headers as Record<string, string> ?? {})
             },
         });
     } catch (e) {
@@ -51,7 +51,7 @@ async function requestJson<T>(path: string, init: RequestInit = {}): Promise<T> 
 export async function login(payload: LoginPayload): Promise<void> {
     const data = await requestJson<TokenResponse>("/auth/login", {
         method: "POST",
-        body: JSON.stringify(payload),
+        body: JSON.stringify(payload)
     });
     persistToken(data.access_token);
 }
@@ -59,7 +59,7 @@ export async function login(payload: LoginPayload): Promise<void> {
 export async function register(payload: RegisterPayload): Promise<void> {
     const data = await requestJson<TokenResponse>("/auth/register", {
         method: "POST",
-        body: JSON.stringify(payload),
+        body: JSON.stringify(payload)
     });
     persistToken(data.access_token);
 }

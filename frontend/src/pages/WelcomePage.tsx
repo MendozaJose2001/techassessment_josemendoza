@@ -11,7 +11,7 @@ export function WelcomePage() {
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            background: "var(--synapse-bg)",
+            background: "var(--synapse-bg)"
         }}>
             <div className="login-card welcome-card login-card--surface">
                 <div style={{ marginBottom: "1rem" }}>

@@ -14,7 +14,7 @@ export type AuthErrorView = {
 export function captureAuthError(
   context: string,
   err: unknown,
-  extra?: Record<string, string | number | undefined>,
+  extra?: Record<string, string | number | undefined>
 ): AuthErrorView {
   const debugParts: string[] = [];
 
@@ -38,11 +38,11 @@ export function captureAuthError(
     ...extra,
     error: err,
     message: err instanceof Error ? err.message : String(err),
-    ...(err instanceof ApiError ? { status: err.status } : {}),
+    ...(err instanceof ApiError ? { status: err.status } : {})
   });
 
   return {
-    message: userFacingMessage(err),
+    message: userFacingMessage(err)
   };
 }
 

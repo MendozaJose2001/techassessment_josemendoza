@@ -58,7 +58,7 @@ function userFacingMessage(err: unknown): string {
       case 400:
         return "Los datos enviados no son válidos. Revisa el formulario e inténtalo de nuevo.";
       case 401:
-        return "Correo o usuario y contraseña no coinciden con esta cuenta y rol. Revísalos e inténtalo de nuevo.";
+        return "Correo o usuario y contraseña no coinciden con esta cuenta. Revísalos e inténtalo de nuevo.";
       case 403:
         return "No tienes permiso para realizar esta acción. Si necesitas ayuda, contacta con soporte.";
       case 404:

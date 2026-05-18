@@ -5,7 +5,6 @@ from sklearn.base import BaseEstimator, ClassifierMixin
 from sklearn.utils.validation import check_is_fitted
 
 class KnnIris(BaseEstimator, ClassifierMixin):
-
     def __init__(self, n_neighbors: int = 5, metric: str = "euclidean") -> None:
         self.n_neighbors = n_neighbors
         self.metric = metric

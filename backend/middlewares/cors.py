@@ -1,10 +1,9 @@
-import os
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
 from config.settings import settings
 
-_ALLOWED_ORIGINS = settings.ALLOWED_ORIGINS
+_ALLOWED_ORIGINS = [o.strip() for o in settings.ALLOWED_ORIGINS.split(",")]
 
 def register_cors(app: FastAPI) -> None:
     app.add_middleware(

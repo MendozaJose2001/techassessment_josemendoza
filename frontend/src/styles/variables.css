@@ -1,0 +1,45 @@
+:root {
+  /* Indigo principal (botones, enlaces) */
+  --iris-primary: #4F46E5;
+  --iris-primary-hover: #4338CA;
+  --iris-primary-muted: rgba(79, 70, 229, 0.14);
+  --iris-accent: #818CF8;
+  /* Panel derecho login */
+  --iris-hero-bg: #4F46E5;
+  --iris-bg: #ecebea;
+  /* Columna izquierda login / inicio: blanco puro */
+  --iris-login-page-bg: #ffffff;
+  /* Tarjeta formulario login / inicio */
+  --iris-login-card-bg: #eef7f4;
+  /* Registro: fondo página y tarjeta */
+  --iris-register-page-bg: #f8f9fa;
+  --iris-register-card-bg: #ffffff;
+
+  --iris-white: #ffffff;
+  --iris-text: #1a202c;
+  --iris-text-muted: #5c5c5c;
+  --iris-text-subtle: #8a8987;
+  --iris-border: #d4d2cf;
+  --iris-toggle-inactive: #e8e7e5;
+  --iris-reject: #94a3b8;
+  --iris-input-bg: #ffffff;
+  --iris-input-bg-muted: #f1f5f4;
+  --iris-input-border: #e2e8e0;
+  --iris-auth-ink: #0f172a;
+
+  --iris-radius: 14px;
+  --iris-radius-sm: 10px;
+  --iris-radius-xs: 6px;
+
+  --iris-shadow: 0 4px 20px rgba(26, 32, 44, 0.06);
+  --iris-shadow-card: 0 8px 30px rgba(26, 32, 44, 0.07);
+
+  --iris-space-xs: 0.35rem;
+  --iris-space-sm: 0.75rem;
+  --iris-space-md: 1.25rem;
+  --iris-space-lg: 2rem;
+
+  --iris-transition: 0.18s ease;
+
+  --font-sans: "Inter", system-ui, -apple-system, sans-serif;
+}

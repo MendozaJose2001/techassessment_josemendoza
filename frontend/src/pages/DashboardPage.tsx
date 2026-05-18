@@ -4,21 +4,19 @@ import { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { BrandLogo } from "../components/BrandLogo";
 import { clearToken, getStoredUserName } from "../services/tokenStorage";
-import { getRecords } from "../services/userApi";
-import { LibraryView } from "./LibraryView";
-import { RecordFormView } from "./RecordFormView";
+import { getRecords, deleteRecord } from "../services/userApi";
+import { LibraryView } from "./views/LibraryView";
+import { RecordFormView } from "./views/RecordFormView";
+import { RecordDetailView } from "./views/RecordDetailView";
 import type { FlowerRecord } from "../types/user";
 
-type ActiveView = "placeholder" | "create" | "detail";
+type ActiveView = "placeholder" | "form" | "detail";
 
 export function DashboardPage() {
     const navigate = useNavigate();
     const userName = getStoredUserName() ?? "Usuario";
 
-    // ── Navegación interna ────────────────────────────────────────────────
     const [activeView, setActiveView] = useState<ActiveView>("placeholder");
-
-    // ── Biblioteca ────────────────────────────────────────────────────────
     const [records, setRecords] = useState<FlowerRecord[]>([]);
     const [page, setPage] = useState(1);
     const [totalPages, setTotalPages] = useState(0);
@@ -26,11 +24,8 @@ export function DashboardPage() {
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
     const [libraryRefresh, setLibraryRefresh] = useState(0);
+    const [selectedRecord, setSelectedRecord] = useState<FlowerRecord | null>(null);
 
-    // ── Registro seleccionado ─────────────────────────────────────────────
-    const [_selectedRecord, setSelectedRecord] = useState<FlowerRecord | null>(null);
-
-    // ── Carga de registros ────────────────────────────────────────────────
     useEffect(() => {
         async function loadRecords() {
             try {
@@ -49,7 +44,6 @@ export function DashboardPage() {
         loadRecords();
     }, [page, filterApplied, libraryRefresh]);
 
-    // ── Handlers ──────────────────────────────────────────────────────────
     function handleFilterChange(iris_type: string | null) {
         setFilterApplied(iris_type);
         setPage(1);
@@ -62,10 +56,28 @@ export function DashboardPage() {
 
     function handleNewRecord() {
         setSelectedRecord(null);
-        setActiveView("create");
+        setActiveView("form");
     }
 
-    function handleRecordCreated(record: FlowerRecord) {
+    function handleEditRecord(record: FlowerRecord) {
+        setSelectedRecord(record);
+        setActiveView("form");
+    }
+
+    async function handleDeleteRecord(record: FlowerRecord) {
+        try {
+            await deleteRecord(record.public_id);
+            setLibraryRefresh((n) => n + 1);
+            if (selectedRecord?.public_id === record.public_id) {
+                setSelectedRecord(null);
+                setActiveView("placeholder");
+            }
+        } catch (err) {
+            console.error("Error eliminando registro:", err);
+        }
+    }
+
+    function handleSaved(record: FlowerRecord) {
         setSelectedRecord(record);
         setLibraryRefresh((n) => n + 1);
         setActiveView("detail");
@@ -81,12 +93,10 @@ export function DashboardPage() {
         navigate("/", { replace: true });
     }
 
-    // ── Render ────────────────────────────────────────────────────────────
     return (
         <div className="dashboard-container">
             <div className="main-content">
 
-                {/* HEADER */}
                 <header className="topbar">
                     <BrandLogo size="sm" />
                     <div className="user-profile-group">
@@ -95,12 +105,8 @@ export function DashboardPage() {
                                 {userName.charAt(0).toUpperCase()}
                             </div>
                             <div style={{ lineHeight: "1.2" }}>
-                                <p style={{ fontSize: "14px", fontWeight: "bold", margin: 0 }}>
-                                    {userName}
-                                </p>
-                                <p style={{ fontSize: "12px", color: "var(--text-muted)", margin: 0 }}>
-                                    Usuario
-                                </p>
+                                <p style={{ fontSize: "14px", fontWeight: "bold", margin: 0 }}>{userName}</p>
+                                <p style={{ fontSize: "12px", color: "var(--text-muted)", margin: 0 }}>Usuario</p>
                             </div>
                         </div>
                         <button onClick={handleLogout} className="btn btn--ghost btn--sm">
@@ -108,11 +114,8 @@ export function DashboardPage() {
                         </button>
                     </div>
                 </header>
+                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", alignItems: "stretch", gridAutoRows: "minmax(480px, auto)" }}>
 
-                {/* CONTENIDO — dos columnas */}
-                <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "2rem", alignItems: "start" }}>
-
-                    {/* Columna izquierda — Mi Biblioteca */}
                     <LibraryView
                         records={records}
                         page={page}
@@ -124,9 +127,10 @@ export function DashboardPage() {
                         onFilterChange={handleFilterChange}
                         onNewRecord={handleNewRecord}
                         onSelectRecord={handleSelectRecord}
+                        onEditRecord={handleEditRecord}
+                        onDeleteRecord={handleDeleteRecord}
                     />
 
-                    {/* Columna derecha */}
                     {activeView === "placeholder" && (
                         <div className="data-card" style={{ textAlign: "center", padding: "3rem 2rem", color: "var(--text-muted)" }}>
                             <p style={{ margin: 0, fontWeight: "600" }}>
@@ -138,17 +142,16 @@ export function DashboardPage() {
                         </div>
                     )}
 
-                    {activeView === "create" && (
+                    {activeView === "form" && (
                         <RecordFormView
-                            onCreated={handleRecordCreated}
+                            record={selectedRecord ?? undefined}
+                            onSaved={handleSaved}
                             onCancel={handleCancel}
                         />
                     )}
 
-                    {activeView === "detail" && (
-                        <div className="data-card" style={{ color: "var(--text-muted)" }}>
-                            <p>Detalle — En proceso...</p>
-                        </div>
+                    {activeView === "detail" && selectedRecord && (
+                        <RecordDetailView record={selectedRecord} />
                     )}
 
                 </div>

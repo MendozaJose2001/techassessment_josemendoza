@@ -34,7 +34,7 @@ export function captureAuthError(
     }
   }
 
-  console.error(`[Synapse] ${context}`, {
+  console.error(`[FlowerIris] ${context}`, {
     ...extra,
     error: err,
     message: err instanceof Error ? err.message : String(err),

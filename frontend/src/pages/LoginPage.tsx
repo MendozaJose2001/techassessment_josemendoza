@@ -38,7 +38,7 @@ export function LoginPage() {
             flexDirection: "column",
             alignItems: "center",
             justifyContent: "center",
-            background: "var(--synapse-bg)"
+            background: "var(--iris-bg)"
         }}>
             <div className="login-card login-card--auth login-card--surface">
                 <header className="auth-top auth-top--login" style={{ marginBottom: "1rem" }}>

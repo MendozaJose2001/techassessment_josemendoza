@@ -45,7 +45,7 @@ cd techassessment_josemendoza
 
 # 2. Create environment file
 cp .env.example .env
-# Edit .env and fill in your values
+# Edit .env and fill in your values (see Quick Start Configuration below)
 
 # 3. Start all services
 podman-compose up --build
@@ -65,6 +65,26 @@ Register a new account to get started — no seed data required.
 | Frontend | http://localhost:8080 |
 | Backend API | http://localhost:8000 |
 | API Docs | http://localhost:8000/docs |
+
+---
+
+## Quick Start Configuration
+
+For evaluation purposes, you can use these values in your `.env` file:
+
+```env
+MYSQL_ROOT_PASSWORD=rootpass123
+MYSQL_DATABASE=floweriris
+MYSQL_USER=floweriris_user
+MYSQL_PASSWORD=flowerpass123
+JWT_SECRET_KEY=1f32ac5a6c0d31f80c3ba2023d233cd6d5f0ac7a93b7e28edef53de355c645cd
+JWT_ALGORITHM=HS256
+JWT_EXPIRE_MINUTES=15
+ALLOWED_ORIGINS=http://localhost:8080
+VITE_API_BASE_URL=http://localhost:8000
+```
+
+> ⚠️ These values are for local evaluation only. Never use them in production.
 
 ---
 

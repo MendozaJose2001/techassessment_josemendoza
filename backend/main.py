@@ -11,6 +11,13 @@ from middlewares.cors import register_cors
 
 @asynccontextmanager
 async def lifespan(app: FastAPI):
+    """Application lifespan handler.
+
+    Runs startup logic before the app begins accepting requests:
+    - Loads (or recreates) the KNN classifier from disk.
+    - Stores the classifier on app.state so it can be injected into routes.
+    - Creates database tables if they do not yet exist.
+    """
     classifier = IrisClassifier()
     classifier.load()
     app.state.classifier = classifier

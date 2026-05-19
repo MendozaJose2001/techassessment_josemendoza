@@ -10,18 +10,39 @@ from models.schemas import CreateRecord, CreateRecordResponse, RecordsResponse
 from repositories.user_repository import UserRepository
 from utils.validator import Validator
 
+# Number of flower records returned per page.
 _PAGE_SIZE: int = 4
 
 
 class UserService:
+    """Handles all business logic for flower record operations.
+
+    Coordinates classification (ML layer), persistence (repository layer),
+    and input validation. HTTP exceptions are raised here — repositories
+    return None or bool to signal missing/unauthorized resources.
+    """
+
     def __init__(self, session: AsyncSession) -> None:
         self._repo = UserRepository(session)
 
     async def create_record(
         self, data: CreateRecord, user_name: str, classifier: IrisClassifier
     ) -> CreateRecordResponse:
+        """Classify a flower and persist the result.
 
-        # P3 — Clasificar flor
+        Args:
+            data: Sepal and petal measurements from the request body.
+            user_name: Authenticated user extracted from the JWT.
+            classifier: The loaded IrisClassifier from app.state.
+
+        Returns:
+            The created flower record including the predicted iris_type.
+
+        Raises:
+            HTTPException 500: If classification or record creation fails.
+            HTTPException 401: If the user does not exist in the database.
+        """
+        # Step 1 — Run classification
         try:
             X = np.array(
                 [
@@ -34,14 +55,13 @@ class UserService:
                 ]
             )
             iris_type: str = classifier.predict(X)[0]
-
         except RuntimeError as e:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
                 detail=f"Classification error: {e}",
             )
 
-        # P4 — Crear registro
+        # Step 2 — Persist record
         flower = await self._repo.insert_flower(
             user_name=user_name,
             sepal_length=data.sepal_length,
@@ -74,7 +94,20 @@ class UserService:
     async def get_records(
         self, user_name: str, page: int, iris_type: Optional[str] = None
     ) -> RecordsResponse:
+        """Return a paginated list of flower records for the authenticated user.
 
+        Args:
+            user_name: Authenticated user extracted from the JWT.
+            page: 1-based page number.
+            iris_type: Optional species filter. Validated against known types.
+
+        Returns:
+            Paginated response with records and total page count.
+
+        Raises:
+            HTTPException 422: If iris_type is not a valid species value.
+            HTTPException 401: If the user does not exist in the database.
+        """
         if iris_type is not None:
             try:
                 Validator.validate_iris_type(iris_type)
@@ -93,7 +126,6 @@ class UserService:
             )
 
         records, total = result
-
         total_pages = ceil(total / _PAGE_SIZE) if total > 0 else 0
 
         return RecordsResponse(
@@ -120,7 +152,25 @@ class UserService:
         public_id: UUID,
         classifier: IrisClassifier,
     ) -> CreateRecordResponse:
+        """Reclassify and update an existing flower record.
 
+        Only the owner of the record can update it — the repository JOIN
+        enforces ownership by filtering on both public_id and user_id.
+
+        Args:
+            data: New sepal and petal measurements.
+            user_name: Authenticated user extracted from the JWT.
+            public_id: UUID of the record to update.
+            classifier: The loaded IrisClassifier from app.state.
+
+        Returns:
+            The updated flower record with the new iris_type.
+
+        Raises:
+            HTTPException 500: If classification fails.
+            HTTPException 404: If the record is not found or does not belong
+                               to the authenticated user.
+        """
         try:
             X = np.array(
                 [
@@ -133,7 +183,6 @@ class UserService:
                 ]
             )
             iris_type: str = classifier.predict(X)[0]
-
         except RuntimeError as e:
             raise HTTPException(
                 status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
@@ -165,7 +214,16 @@ class UserService:
         )
 
     async def delete_record(self, user_name: str, public_id: UUID) -> None:
+        """Delete a flower record owned by the authenticated user.
 
+        Args:
+            user_name: Authenticated user extracted from the JWT.
+            public_id: UUID of the record to delete.
+
+        Raises:
+            HTTPException 404: If the record is not found or does not belong
+                               to the authenticated user.
+        """
         deleted = await self._repo.delete_record(
             user_name=user_name, public_id=public_id
         )

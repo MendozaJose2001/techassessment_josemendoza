@@ -16,7 +16,6 @@ export function BrandLogo({ size = "md" }: Props) {
                 className="brand-logo__icon"
             >
                 <rect width="48" height="48" rx="10" fill="var(--iris-primary)" />
-                {/* Flor simple — pétalos + centro */}
                 <circle cx="24" cy="24" r="5" fill="#fff" />
                 <ellipse cx="24" cy="13" rx="3" ry="6" fill="#fff" opacity="0.85" />
                 <ellipse cx="24" cy="35" rx="3" ry="6" fill="#fff" opacity="0.85" />

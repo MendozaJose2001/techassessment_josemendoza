@@ -22,6 +22,7 @@ wheels/
 .egg
 save_openapi.py
 docs/dummy
+.ruff_cache/
 
 # --- VENV ---
 .venv/

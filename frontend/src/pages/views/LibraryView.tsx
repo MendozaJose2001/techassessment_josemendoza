@@ -69,15 +69,15 @@ export function LibraryView({
     return (
         <div className="data-card" style={{ display: "flex", flexDirection: "column", height: "100%" }}>
 
-            {/* Título */}
+            {/* Title */}
             <h2 style={{ fontSize: "1.25rem", fontWeight: "700", margin: "0 0 1.25rem 0" }}>
                 Mi Biblioteca
             </h2>
 
-            {/* Botones principales */}
+            {/* Main buttons */}
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: "1.25rem" }}>
 
-                {/* Dropdown filtro */}
+                {/* Filter dropdown */}
                 <div ref={dropdownRef} style={{ position: "relative" }}>
                     <button
                         onClick={() => setDropdownOpen((v) => !v)}
@@ -138,7 +138,7 @@ export function LibraryView({
                     )}
                 </div>
 
-                {/* Botón nuevo */}
+                {/* button for New Record */}
                 <button onClick={onNewRecord} className="btn btn--primary btn--sm">
                     + Nuevo registro
                 </button>
@@ -151,7 +151,7 @@ export function LibraryView({
                 </div>
             )}
 
-            {/* Tabla */}
+            {/* Table */}
             <div className="table-scroll" style={{ flex: 1 }}>
                 <table className="custom-table">
                     <thead>
@@ -241,7 +241,7 @@ export function LibraryView({
                 </table>
             </div>
 
-            {/* Paginación */}
+            {/* Pagination */}
             {totalPages > 0 && (
                 <div style={{ display: "flex", justifyContent: "center", alignItems: "center", gap: "1rem", marginTop: "1.5rem" }}>
                     <button

@@ -23,7 +23,13 @@ export function DashboardPage() {
     const [filterApplied, setFilterApplied] = useState<string | null>(null);
     const [loading, setLoading] = useState(true);
     const [error, setError] = useState<string | null>(null);
+
+    // libraryRefresh is a counter incremented after any mutation (create,
+    // update, delete). The useEffect depends on it, so the library reloads
+    // automatically without needing to pass callbacks down to child views.
     const [libraryRefresh, setLibraryRefresh] = useState(0);
+
+    
     const [selectedRecord, setSelectedRecord] = useState<FlowerRecord | null>(null);
 
     useEffect(() => {

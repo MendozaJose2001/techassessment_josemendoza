@@ -38,7 +38,8 @@ class AuthService:
 
         user = await self._repo.get_by_username(data.user_name)
 
-        # Timing attack mitigation — siempre corre verify_password
+        # Always run verify_password to prevent timing attacks,
+        # even when the user does not exist.
         if user is None:
             Security.verify_password(data.password, Security.dummy_hash())
             raise HTTPException(

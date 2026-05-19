@@ -3,6 +3,10 @@
 const ACCESS = "floweriris_access_token";
 const USER_NAME = "floweriris_user_name";
 
+// Decode the JWT payload client-side to extract the username (sub claim)
+// without a library. This avoids a round-trip to the server just to get
+// the display name. No verification is done here — the server validates
+// the signature on every protected request.
 function decodeJwtPayload(token: string): Record<string, unknown> | null {
     try {
         const base64Url = token.split(".")[1];

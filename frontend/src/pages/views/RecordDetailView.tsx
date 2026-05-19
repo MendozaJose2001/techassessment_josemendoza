@@ -34,8 +34,7 @@ export function RecordDetailView({ record }: Props) {
 
     return (
         <div className="data-card" style={{ padding: 0, overflow: "hidden" }}>
-
-            {/* Parte superior — imagen con tipo superpuesto */}
+            
             <div style={{ position: "relative" }}>
                 <img
                     src={typeImage}
@@ -63,7 +62,6 @@ export function RecordDetailView({ record }: Props) {
                 </span>
             </div>
 
-            {/* Parte inferior — características */}
             <div style={{ padding: "1.5rem" }}>
                 <p style={{ margin: "0 0 1rem 0", fontSize: "0.75rem", fontFamily: "monospace", color: "var(--iris-primary)", fontWeight: "700" }}>
                     {record.public_id}

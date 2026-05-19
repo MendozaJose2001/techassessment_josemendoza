@@ -2,6 +2,14 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
+    """Application settings loaded from environment variables or .env file.
+
+    Pydantic-settings reads values from the environment first, then falls
+    back to the .env file. The type: ignore on the instantiation below
+    suppresses a false positive — pydantic-settings resolves required fields
+    at runtime, not at import time.
+    """
+
     DB_URL_SERVICE: str
     JWT_SECRET_KEY: str
     JWT_ALGORITHM: str = "HS256"

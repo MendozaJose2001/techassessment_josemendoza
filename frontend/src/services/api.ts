@@ -27,6 +27,8 @@ async function requestJson<T>(path: string, init: RequestInit = {}): Promise<T> 
         throw e;
     }
 
+    // On 401, clear the token and redirect to root so expired sessions
+    // are handled globally without each caller needing to check.
     if (res.status === 401) {
         clearToken();
         window.location.href = "/";

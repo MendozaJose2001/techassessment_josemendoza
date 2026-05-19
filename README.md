@@ -11,7 +11,7 @@ As a botany researcher, I want to submit the measurements of a flower and receiv
 - I can submit sepal/petal measurements and get an automatic species classification
 - I can review, correct, or delete my past classifications
 - I cannot access or modify another user's records
-- I´m a spanish-speaking researcher so the interface must be in Spanish 
+- I'm a spanish-speaking researcher so the interface must be in Spanish
 
 ## Tech Stack
 
@@ -24,11 +24,13 @@ As a botany researcher, I want to submit the measurements of a flower and receiv
 
 ## Project Structure
 
-flowerIris/
+```
+techassessment_josemendoza/
 ├── backend/        # FastAPI REST API + KNN classifier
 ├── frontend/       # React + TypeScript SPA
 ├── docker-compose.yml
 └── .env.example
+```
 
 ---
 
@@ -38,8 +40,8 @@ flowerIris/
 
 ```bash
 # 1. Clone the repository
-git clone https://github.com/your-username/flowerIris.git
-cd flowerIris
+git clone https://github.com/MendozaJose2001/techassessment_josemendoza.git
+cd techassessment_josemendoza
 
 # 2. Create environment file
 cp .env.example .env
@@ -49,6 +51,14 @@ cp .env.example .env
 podman-compose up --build
 # or: docker-compose up --build
 ```
+
+Once all services are running, open your browser and go to:
+
+```
+http://localhost:8080
+```
+
+Register a new account to get started — no seed data required.
 
 | Service | URL |
 |---------|-----|
